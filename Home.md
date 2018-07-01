@@ -1,5 +1,5 @@
 Welcome to the zoc-bootstrap wiki!
 
 # Install reqs:
- sudo apt-get install git
- sudo pip install s3cmd
+1. sudo apt-get install git
+2. sudo pip install s3cmd
