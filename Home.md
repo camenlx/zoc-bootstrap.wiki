@@ -10,4 +10,4 @@
 3. vi linearize-mainnet.cfg ; edit rpcuser, rpcpass, rpcport and $HOME by real path
 4. vi linearize-testnet.cfg ; edit rpcuser, rpcpass, rpcport and $HOME by real path
 5. aws configure
-6. git config remote.origin.url https://$GITUSERNAME:$GITTOKEN@github.com/$GITPROJECT/$GITREPONAME
+6. `git config remote.origin.url https://$GITUSERNAME:$GITTOKEN@github.com/$GITPROJECT/$GITREPONAME`
