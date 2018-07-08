@@ -11,3 +11,26 @@
 4. vi linearize-testnet.cfg ; edit rpcuser, rpcpass, rpcport and $HOME by real path
 5. aws configure
 6. `git config remote.origin.url https://$GITUSERNAME:$GITTOKEN@github.com/$GITPROJECT/$GITREPONAME`
+
+## Aws config tips:
+Many times `aws s3 cp` fails with error:
+```
+('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+```
+One possible known workaround is to add `--region buckedregion` at the end of `aws s3 cp` cmd.
+Other configs that may help the vps to cope with fast aws s3:
+```
+cat ~/.aws/config
+[default]
+aws_access_key_id = foo
+aws_secret_access_key = bar
+s3 =
+  max_concurrent_requests = 5
+  max_queue_size = 10
+  multipart_threshold = 8MB
+  multipart_chunksize = 4MB
+  max_bandwidth = 200KB/s
+  use_accelerate_endpoint = false
+  addressing_style = auto
+  payload_signing_enabled = false
+```
